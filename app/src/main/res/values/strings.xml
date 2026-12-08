@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Rijal-ul-Fajar</string>
+    <string name="app_title_upper">RIJAL-UL-FAJAR</string>
+    <string name="app_subtitle">FAJR PRAYER ATTENDANCE MANAGEMENT SYSTEM</string>
+    <string name="window_before_open">Fajr attendance will open at 6:10 AM.</string>
+    <string name="window_open">Fajr attendance is OPEN. Mark your attendance now!</string>
+    <string name="window_closed">Today\'s Fajr attendance is CLOSED.</string>
+    <string name="attendance_recorded">Your Fajr attendance has been successfully recorded.</string>
+</resources>

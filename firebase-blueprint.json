@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered Fajr prayer attendee profile with permanent FA-XXXXX User ID",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string", "description": "Firebase Auth UID" },
+        "userId": { "type": "string", "description": "Permanent unique ID formatted FA-00001" },
+        "fullName": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "profilePhotoData": { "type": "string", "description": "Compressed base64 JPEG thumbnail" },
+        "registrationDate": { "type": "string", "description": "PKT registration date yyyy-MM-dd" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "INACTIVE", "DELETED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["authUid", "userId", "fullName", "fatherName", "mobileNumber", "registrationDate", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "MobileRegistry": {
+      "title": "MobileRegistry",
+      "description": "Normalized mobile number uniqueness lock",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authUid", "userId", "createdAt"]
+    },
+    "UserCounter": {
+      "title": "UserCounter",
+      "description": "Atomic sequence counter for FA-00001 User ID generation",
+      "type": "object",
+      "properties": {
+        "lastSequence": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lastSequence", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Permanent daily Fajr prayer attendance record keyed by userId_attendanceDate",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string" },
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "attendanceDate": { "type": "string" },
+        "attendanceTime": { "type": "string" },
+        "selfiePhotoData": { "type": "string" },
+        "deviceTimestamp": { "type": "integer" },
+        "lastTrustedServerTimestampMs": { "type": "integer" },
+        "serverTimestamp": { "type": "string", "format": "date-time" },
+        "synchronizationStatus": { "type": "string", "enum": ["SYNCED", "PENDING_SYNC", "SYNC_FAILED", "PENDING_ADMIN_VERIFICATION"] },
+        "verificationStatus": { "type": "string", "enum": ["VERIFIED", "PENDING_VERIFICATION", "FLAGGED", "REJECTED"] },
+        "locationVerificationStatus": { "type": "string", "enum": ["NOT_REQUIRED", "WITHIN_RADIUS", "OUTSIDE_RADIUS", "LOCATION_UNAVAILABLE", "PERMISSION_DENIED"] },
+        "distanceMeters": { "type": "number" },
+        "clockTampered": { "type": "boolean" },
+        "submittedOffline": { "type": "boolean" },
+        "suspiciousReason": { "type": "string" },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authUid", "userId", "fullName", "fatherName", "mobileNumber", "attendanceDate", "attendanceTime", "selfiePhotoData", "deviceTimestamp", "lastTrustedServerTimestampMs", "serverTimestamp", "synchronizationStatus", "verificationStatus", "locationVerificationStatus", "clockTampered", "submittedOffline", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized application administrator or owner",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "authUid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN"] },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "authUid", "name", "email", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action log",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "affectedUserId": { "type": "string" },
+        "affectedDocId": { "type": "string" },
+        "previousValue": { "type": "string" },
+        "newValue": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "affectedUserId", "previousValue", "newValue", "timestamp"]
+    },
+    "MosqueSettings": {
+      "title": "MosqueSettings",
+      "description": "Optional mosque geofence configuration managed by admin",
+      "type": "object",
+      "properties": {
+        "mosqueName": { "type": "string" },
+        "mosqueAddress": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "permittedRadiusMeters": { "type": "number" },
+        "locationVerificationEnabled": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mosqueName", "mosqueAddress", "latitude", "longitude", "permittedRadiusMeters", "locationVerificationEnabled", "updatedBy", "updatedAt"]
+    },
+    "TimeSyncProbe": {
+      "title": "TimeSyncProbe",
+      "description": "Per-user server time anchor document",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string" },
+        "serverTime": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authUid", "serverTime"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered user profiles keyed by Firebase Auth UID"
+    },
+    "/mobile_registry/{mobileKey}": {
+      "schema": { "$ref": "#/entities/MobileRegistry" },
+      "description": "Unique normalized mobile number lock collection"
+    },
+    "/system_config/{configId}": {
+      "schema": { "$ref": "#/entities/UserCounter" },
+      "description": "Atomic sequence counter for permanent User IDs"
+    },
+    "/attendance/{attendanceDocId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Permanent Fajr attendance records keyed by userId_attendanceDate"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized owner and admin accounts"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log entries"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/MosqueSettings" },
+      "description": "Mosque GPS verification settings"
+    },
+    "/time_sync/{userId}": {
+      "schema": { "$ref": "#/entities/TimeSyncProbe" },
+      "description": "Server timestamp anchor probe per user"
+    }
+  }
+}
